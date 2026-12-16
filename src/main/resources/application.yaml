@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: projet-jpa-milia
+  jpa:
+    # Deux EntityManagerFactory distincts : Spring Boot ne peut pas choisir
+    # lequel utiliser pour l'interceptor Open-EntityManager-In-View.
+    # Les services chargent explicitement leurs relations dans leur transaction,
+    # donc cet interceptor n'est pas nécessaire.
+    open-in-view: false
+
+# Les deux sources de données pointent vers les bases existantes.
+# Les identifiants peuvent être surchargés par variables d'environnement.
+vente:
+  datasource:
+    url: ${VENTE_DB_URL:jdbc:mysql://localhost:3306/vente
+    username: ${VENTE_DB_USERNAME:root}
+    password: ${VENTE_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+production:
+  datasource:
+    url: ${PRODUCTION_DB_URL:jdbc:mysql://localhost:3306/production
+    username: ${PRODUCTION_DB_USERNAME:root}
+    password: ${PRODUCTION_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
